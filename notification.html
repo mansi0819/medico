@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Center - MediCare Reminder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dce9ff; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface w-full sticky top-0 z-40 shadow-sm flex justify-between items-center px-margin-desktop py-xs w-full">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<a class="font-display text-headline-md font-bold text-primary dark:text-primary-fixed-dim" href="dashboard.html">MediCare Reminder</a>
+</div>
+<div class="flex items-center gap-md">
+<a class="relative hidden sm:flex items-center bg-surface-container-low rounded-full pl-10 pr-4 py-2 text-label-lg hover:ring-2 hover:ring-primary w-64 border border-outline-variant/30" href="medicinemanage.html">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<span class="text-outline">Search notifications...</span>
+</a>
+<div class="flex items-center gap-sm">
+<a class="p-2 rounded-full text-primary font-bold hover:bg-surface-variant transition-colors cursor-pointer relative active:opacity-80 transition-all block" href="notification.html">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</a>
+<a class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed-dim cursor-pointer active:opacity-80 transition-all block" href="profile.html">
+<img class="w-full h-full object-cover" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1Egk1KSZPG5QxGJIdPug52O4_ZzEsoSUJgi_tKOYs3Dy4Wi4SzqYlcj8J_32euDamPwk00FFnntLZZGSiw6k0LLsrDT2noX0R9e1TwCSpcGkcEjDNUo--YvWlhTxuf0aue-B6Hrb5Lh-Y7jn0qwbEeYcSP3IoSRUfoK7X0syv29sGut5j3i21kS7GFL_a0Olr8M-AW-0C8qjF44MyWBPRhlG1qh6vs-GYTozC8M8LRPhkXeyWemms"/>
+</a>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low dark:bg-inverse-surface h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col shadow-md py-lg z-50">
+<div class="px-6 mb-8">
+<a class="block" href="dashboard.html">
+<h2 class="font-display text-headline-md font-black text-primary">MediCare</h2>
+<p class="text-on-surface-variant text-label-sm">Patient Portal</p>
+</a>
+</div>
+<nav class="flex-grow space-y-1 px-2">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="medication.html">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span class="font-body-md text-body-md">Medicines</span>
+</a>
+<a class="flex items-center gap-3 text-primary bg-primary-fixed-dim font-bold border-r-4 border-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="notification.html">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-body-md text-body-md">Reminders</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="medicinemanage.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md text-body-md">History</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="Prescription.html">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-body-md text-body-md">Prescriptions</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="family.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Family</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 cursor-pointer" href="profile.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<a class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-lg flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-shadow active:scale-95" href="add.html">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Add Medication
+                </a>
+<a class="w-full mt-4 flex items-center gap-3 text-on-surface-variant hover:text-error px-4 py-3 hover:bg-error-container/10 transition-all cursor-pointer" href="login.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-64 overflow-y-auto custom-scrollbar bg-surface-bright">
+<div class="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-display text-headline-lg text-on-background">Notification Center</h2>
+<p class="text-on-surface-variant mt-xs">Manage your medication alerts and health updates.</p>
+</div>
+<button class="text-primary font-label-lg px-4 py-2 hover:bg-surface-container rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_sweep">delete_sweep</span>
+                        Clear All
+                    </button>
+</div>
+<!-- Tabs & Layout -->
+<div class="flex flex-col gap-lg">
+<!-- Tabbed View Container -->
+<div class="bg-surface-container-low rounded-2xl p-1.5 flex items-center gap-1 w-fit">
+<button class="px-6 py-2 rounded-xl text-label-lg font-bold bg-white text-primary shadow-sm transition-all">All</button>
+<button class="px-6 py-2 rounded-xl text-label-lg font-medium text-on-surface-variant hover:bg-surface-variant/50 transition-all">Missed</button>
+<button class="px-6 py-2 rounded-xl text-label-lg font-medium text-on-surface-variant hover:bg-surface-variant/50 transition-all">Upcoming</button>
+</div>
+<!-- Notifications Feed -->
+<div class="grid grid-cols-1 gap-sm">
+<!-- Missed Alert (High Priority) -->
+<div class="group bg-white rounded-xl p-md shadow-sm hover:shadow-md transition-all border-l-4 border-error flex items-start gap-md relative overflow-hidden">
+<div class="bg-error-container text-on-error-container w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-bold text-error uppercase tracking-wider">Missed Dose</span>
+<span class="text-label-sm text-outline">Today, 08:30 AM</span>
+</div>
+<h3 class="font-display text-headline-md text-on-surface mt-base">You missed your morning Insulin dose</h3>
+<p class="text-on-surface-variant mt-base">It's critical for your glucose management. Please take it as soon as possible or consult your physician.</p>
+<div class="mt-md flex items-center gap-sm">
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-label-lg active:scale-95 transition-transform">Mark as Taken</button>
+<button class="text-on-surface-variant px-4 py-2 rounded-lg font-label-lg hover:bg-surface-variant transition-colors">Dismiss</button>
+</div>
+</div>
+<div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-outline hover:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Upcoming Reminder -->
+<div class="group bg-white rounded-xl p-md shadow-sm hover:shadow-md transition-all border-l-4 border-primary flex items-start gap-md">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="alarm" style="font-variation-settings: 'FILL' 1;">alarm</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-bold text-primary uppercase tracking-wider">Upcoming</span>
+<span class="text-label-sm text-outline">Starts in 15 mins</span>
+</div>
+<h3 class="font-display text-headline-md text-on-surface mt-base">Time for your 500mg Amoxicillin</h3>
+<p class="text-on-surface-variant mt-base">Take with a full glass of water. Do not skip this dose to maintain treatment efficacy.</p>
+</div>
+<div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-outline hover:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- System Info -->
+<div class="group bg-white rounded-xl p-md shadow-sm hover:shadow-md transition-all border-l-4 border-secondary flex items-start gap-md">
+<div class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-bold text-on-secondary-container uppercase tracking-wider">Low Stock</span>
+<span class="text-label-sm text-outline">Yesterday, 06:45 PM</span>
+</div>
+<h3 class="font-display text-headline-md text-on-surface mt-base">Atorvastatin refill needed</h3>
+<p class="text-on-surface-variant mt-base">You have only 3 doses remaining. Would you like to order a refill from your primary pharmacy?</p>
+<div class="mt-md flex items-center gap-sm">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-lg active:scale-95 transition-transform">Refill Now</button>
+</div>
+</div>
+</div>
+<!-- Prescription Update -->
+<div class="group bg-white rounded-xl p-md shadow-sm hover:shadow-md transition-all border-l-4 border-tertiary-container flex items-start gap-md">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-bold text-tertiary uppercase tracking-wider">Prescription</span>
+<span class="text-label-sm text-outline">Oct 24, 2023</span>
+</div>
+<h3 class="font-display text-headline-md text-on-surface mt-base">Dr. Smith uploaded a new prescription</h3>
+<p class="text-on-surface-variant mt-base">A new prescription for "Lisinopril 10mg" has been added to your profile. Review instructions.</p>
+<div class="mt-md flex items-center gap-sm">
+<button class="text-primary font-label-lg hover:underline">View Prescription</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Illustration Placeholder (Only shown if no notifications) -->
+<div class="hidden flex-col items-center justify-center py-xl text-center space-y-md" id="empty-state">
+<div class="w-48 h-48 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[80px] text-outline-variant" data-icon="notifications_off">notifications_off</span>
+</div>
+<div>
+<h3 class="font-display text-headline-md text-on-surface">All caught up!</h3>
+<p class="text-on-surface-variant">You have no new notifications at this time.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center px-4 py-3 bg-surface dark:bg-inverse-surface shadow-lg rounded-t-xl border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-all scale-95 duration-100" href="medication.html">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span class="font-label-sm text-[10px]">Meds</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:bg-surface-variant transition-all scale-95 duration-100" href="add.html">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-label-sm text-[10px]">Reminders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-all scale-95 duration-100" href="notification.html">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-[10px]">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-all scale-95 duration-100" href="profile.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.group button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Prevent bubbling for demo purposes
+                e.stopPropagation();
+                const card = this.closest('.group');
+                card.style.opacity = '0.5';
+                card.style.transform = 'translateX(20px)';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                    checkEmptyState();
+                }, 300);
+            });
+        });
+
+        function checkEmptyState() {
+            const visibleCards = document.querySelectorAll('.group:not([style*="display: none"])');
+            if (visibleCards.length === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+                document.getElementById('empty-state').classList.add('flex');
+            }
+        }
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.group').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body></html>

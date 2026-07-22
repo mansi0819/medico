@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediCare Reminder - Family Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Load Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+        body {
+            background-color: #f8f9ff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-low dark:bg-inverse-surface shadow-md py-lg z-50">
+<div class="px-md mb-xl">
+<a class="block" href="dashboard.html">
+<h1 class="font-display text-headline-md font-black text-primary">MediCare Reminder</h1>
+<p class="text-on-surface-variant text-label-sm">Patient Portal</p>
+</a>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="medication.html">
+<span class="material-symbols-outlined">medication</span>
+<span class="font-body-md">Medicines</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="add.html">
+<span class="material-symbols-outlined">alarm</span>
+<span class="font-body-md">Reminders</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="medicinemanage.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md">History</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="Prescription.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Prescriptions</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 text-primary bg-primary-fixed-dim font-bold border-r-4 border-primary px-4 py-3 transition-all" href="family.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Family</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md">Profile</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<a class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-all active:scale-95" href="add.html">
+<span class="material-symbols-outlined">add</span>
+                Add Medication
+            </a>
+<div class="mt-lg pt-lg border-t border-outline-variant">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-error px-4 py-3 transition-colors" href="login.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface shadow-sm flex justify-between items-center px-margin-desktop py-xs">
+<div class="flex items-center gap-sm">
+<span class="md:hidden material-symbols-outlined text-primary text-headline-md">menu</span>
+<h2 class="font-display text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Family Management</h2>
+</div>
+<div class="flex items-center gap-md">
+<a class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant hover:border-primary transition-all" href="medicinemanage.html">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="text-body-md text-outline ml-2 w-48">Search members...</span>
+</a>
+<div class="flex items-center gap-xs">
+<a class="p-2 rounded-full hover:bg-surface-variant transition-colors relative block" href="notification.html">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<a class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed-dim block" href="profile.html">
+<img class="w-full h-full object-cover" data-alt="A bright, close-up portrait of a friendly professional nurse smiling warmly in a light-filled modern medical clinic setting. The background shows soft blue and white tones characteristic of a high-end Medicare platform, emphasizing care, approachability, and professional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbefeWxiAAO3okSqwm1ea2dP6Ch8axAB9GwXElZaQ5Td0dmgYtXx-6R8D1Kg0iJKfWoKGaBi5Z8aIP_h4vPVY5zCosF6ZQrT5LDtc7hJZ8tHq49ZwOjHN51ccFQcTt0S6roqLxlQ8PYjUjc187YwmWeKTkGs6Gxc9lfDcL9ZxhvNFAHWGVTy4rDz_nWSDiUh9Rv7QmUV9JW5EVYJBWJPg_oSK57Cgv_30Des0SC_Qm7Ta-dMFAlIDb"/>
+</a>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<section class="p-margin-mobile md:p-margin-desktop max-w-7xl mx-auto">
+<!-- Page Header + CTA -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+<div>
+<h3 class="font-display text-headline-lg text-on-background">Family Circle</h3>
+<p class="text-on-surface-variant mt-1">Manage health reminders and medication schedules for your loved ones.</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-lg py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-all active:scale-95 h-12">
+<span class="material-symbols-outlined">person_add</span>
+                    Add Family Member
+                </button>
+</div>
+<!-- Bento-style Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Family Member Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col card-hover transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="A dignified elderly woman with a kind, serene expression, silver hair, and wearing a soft blue knitted sweater. She is sitting in a sunlit living room with lush green plants in the soft-focus background, representing a mother figure in a healthcare management app context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa2jym_V_XJDhor_87wDPuCzkvIN6DtS3RJoAAJYR7oZfBVtZlPYw2IHiMvcK_bYbo4L2tNK0Q2opq2ugUL4jqZp5jTRv9CNyQyHt12CqoRWcDR6rfkZqg10zZhuFH5RoVJIXZfYUXv8KssF04b0o0soURKabGxH9TzjVqDcPInYO31-zdY1EBdnIAT6Y70iAL6BPg1xsGaoF9hjbxUolbYy-8o5U9zMDE_-sbnf3pEphDocsFJgEq"/>
+</div>
+<div>
+<h4 class="font-display text-headline-md font-bold text-on-surface">Eleanor Vance</h4>
+<span class="bg-secondary-container text-on-secondary-container text-label-sm px-3 py-1 rounded-full font-bold">Mother</span>
+</div>
+</div>
+</div>
+<div class="space-y-3 mb-lg flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-body-md">72 Years Old</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span class="text-body-md">+1 (555) 123-4567</span>
+</div>
+<div class="flex items-center gap-3 text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="text-body-md">5 Assigned Medicines</span>
+</div>
+</div>
+<div class="flex gap-sm border-t border-outline-variant pt-md">
+<button class="flex-1 py-2 rounded-lg border border-primary text-primary font-bold hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                            Edit
+                        </button>
+<button class="flex-1 py-2 rounded-lg border border-error text-error font-bold hover:bg-error-container transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                            Remove
+                        </button>
+</div>
+</div>
+<!-- Family Member Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col card-hover transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful young man in his mid-20s with a bright smile, wearing a casual grey t-shirt. The background is a clean, modern apartment interior with bright morning light filtering through a window, conveying health and vitality in a modern corporate UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5YLU7xRLhHp_32b3HqvaD9QhUEQ7KlAAcX54pITRpdXP7XspfXNWqWhyKXA2RMRVGs3rpctPAVImMUcrJxW1HFws4EUCd7-iAiWKKfxhb92J3uigSQ_XUI_pNJJBRWpuCg5IB_lTkzkLOhcnhmXvW8H1VBkmDTAONVRrG3jYpsSGs_bnztcC7D2Wyl96OkNcDHgs_mDKldt9h0FEyVE-cAIXtd1-yXfLZixGb_g2HCpGsBmU6pmbb"/>
+</div>
+<div>
+<h4 class="font-display text-headline-md font-bold text-on-surface">James Vance</h4>
+<span class="bg-tertiary-container text-on-tertiary-container text-label-sm px-3 py-1 rounded-full font-bold">Son</span>
+</div>
+</div>
+</div>
+<div class="space-y-3 mb-lg flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-body-md">24 Years Old</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span class="text-body-md">+1 (555) 987-6543</span>
+</div>
+<div class="flex items-center gap-3 text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="text-body-md">2 Assigned Medicines</span>
+</div>
+</div>
+<div class="flex gap-sm border-t border-outline-variant pt-md">
+<button class="flex-1 py-2 rounded-lg border border-primary text-primary font-bold hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                            Edit
+                        </button>
+<button class="flex-1 py-2 rounded-lg border border-error text-error font-bold hover:bg-error-container transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                            Remove
+                        </button>
+</div>
+</div>
+<!-- Family Member Card 3 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col card-hover transition-all duration-300">
+<div class="flex items-start justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="A portrait of a middle-aged man with a warm and responsible look, wearing a professional polo shirt. He is outdoors in a park with soft bokeh trees in the background under gentle afternoon sunlight, representing a caring family member or spouse in a healthcare application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2kbBAx4bfOvYOiGYXWc_DqBayBenGLB-ulED7chH5iZr2d-YfSUwl88Z4OUm5QYle5c1ronJ4C4fFTqFWp4wm1EyIh_vTMWzKY-RzJyT0VeRwusOihrBZ5LaIosyAvIxf9nyPiDxsbS8LZzM9rSVyFhWcs_oA9KEzHv5niRPknAAu5hPUWbtNPbMOjwQZ9EuFwW7LS7_pcSsmTynDZr665akwK5gd0zFC3hEjrinO3kEGF-xWDik7"/>
+</div>
+<div>
+<h4 class="font-display text-headline-md font-bold text-on-surface">Robert Smith</h4>
+<span class="bg-secondary-container text-on-secondary-container text-label-sm px-3 py-1 rounded-full font-bold">Spouse</span>
+</div>
+</div>
+</div>
+<div class="space-y-3 mb-lg flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-body-md">48 Years Old</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span class="text-body-md">+1 (555) 234-5678</span>
+</div>
+<div class="flex items-center gap-3 text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="text-body-md">3 Assigned Medicines</span>
+</div>
+</div>
+<div class="flex gap-sm border-t border-outline-variant pt-md">
+<button class="flex-1 py-2 rounded-lg border border-primary text-primary font-bold hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                            Edit
+                        </button>
+<button class="flex-1 py-2 rounded-lg border border-error text-error font-bold hover:bg-error-container transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                            Remove
+                        </button>
+</div>
+</div>
+<!-- Add New Bento Card (Empty State Trigger) -->
+<div class="border-2 border-dashed border-outline-variant p-md rounded-xl flex flex-col items-center justify-center text-center gap-md hover:border-primary hover:bg-surface-container transition-all cursor-pointer group h-full min-h-[300px]">
+<div class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:text-on-primary">person_add</span>
+</div>
+<div>
+<h4 class="font-display text-headline-md font-bold text-on-surface-variant">New Member</h4>
+<p class="text-on-surface-variant text-label-sm max-w-[200px] mx-auto mt-1">Connect another family member to manage their health.</p>
+</div>
+</div>
+</div>
+<!-- Dashboard Insight Section -->
+<div class="mt-xl bg-primary-fixed-dim/20 p-lg rounded-2xl border border-primary-fixed flex flex-col lg:flex-row items-center gap-lg">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-2xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[40px]">health_and_safety</span>
+</div>
+<div class="flex-1 text-center lg:text-left">
+<h4 class="font-display text-headline-md font-bold text-on-primary-fixed">Guardian Protection Active</h4>
+<p class="text-on-surface-variant mt-2 max-w-2xl">You are currently monitoring medication adherence for 3 family members. All synchronization is secured with end-to-end encryption to ensure the privacy of health records.</p>
+</div>
+<button class="bg-surface text-primary border border-primary font-bold px-lg py-3 rounded-xl hover:bg-primary-fixed transition-all">
+                    View Compliance Report
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-inverse-surface shadow-lg md:hidden rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="medication.html">
+<span class="material-symbols-outlined">medication</span>
+<span class="font-label-sm text-label-sm-mobile">Meds</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="add.html">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-sm text-label-sm-mobile">Reminders</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 duration-100" href="family.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm-mobile">Family</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for hover effects on cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding JS-based animation triggers
+            });
+        });
+    </script>
+</body></html>

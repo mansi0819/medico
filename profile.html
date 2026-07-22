@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Settings - MediCare Reminder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .toggle-dot { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        input:checked ~ .toggle-dot { transform: translateX(100%); }
+        input:checked ~ .toggle-bg { background-color: #004ac6; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d3e4fe; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737686; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-low dark:bg-inverse-surface shadow-md py-lg z-50">
+<div class="px-md mb-xl">
+<a class="flex items-center gap-xs mb-base block" href="dashboard.html">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-display text-headline-md font-black text-primary">MediCare Reminder</h1>
+</a>
+<p class="font-body-md text-on-surface-variant text-sm opacity-80">Patient Portal</p>
+</div>
+<nav class="flex-1 flex flex-col">
+<!-- Nav Items Mapping from JSON -->
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="medication.html">
+<span class="material-symbols-outlined">medication</span> Medicines
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="add.html">
+<span class="material-symbols-outlined">alarm</span> Reminders
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="medicinemanage.html">
+<span class="material-symbols-outlined">history</span> History
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="Prescription.html">
+<span class="material-symbols-outlined">description</span> Prescriptions
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 hover:bg-surface-container-high transition-all flex items-center gap-md hover:translate-x-1 duration-200" href="family.html">
+<span class="material-symbols-outlined">group</span> Family
+            </a>
+<!-- Active Tab: Profile -->
+<a class="text-primary bg-primary-fixed-dim font-bold border-r-4 border-primary px-4 py-3 flex items-center gap-md" href="profile.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span> Profile
+            </a>
+</nav>
+<div class="mt-auto px-4">
+<a class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-xs hover:opacity-90 transition-opacity mb-4" href="add.html">
+<span class="material-symbols-outlined">add</span> Add Medication
+            </a>
+<a class="text-on-surface-variant hover:text-error px-4 py-3 flex items-center gap-md hover:translate-x-1 duration-200" href="login.html">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Content Canvas -->
+<main class="md:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-surface dark:bg-inverse-surface shadow-sm dark:bg-surface-container-low flex justify-between items-center px-margin-desktop py-xs">
+<div class="flex items-center gap-md">
+<span class="md:hidden material-symbols-outlined text-on-surface-variant cursor-pointer">menu</span>
+<h2 class="font-display text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Profile &amp; Settings</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex bg-surface-container rounded-full px-4 py-2 items-center gap-xs border border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48" placeholder="Search settings..." type="text"/>
+</div>
+<div class="relative cursor-pointer hover:bg-surface-variant transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container cursor-pointer active:opacity-80 transition-all">
+<img class="w-full h-full object-cover" data-alt="A professional medical profile portrait of a middle-aged male doctor with a warm, empathetic expression. He is wearing a clean white lab coat and a stethoscope around his neck. The background is a soft, out-of-focus clinical office with natural lighting, maintaining a trustworthy and corporate healthcare aesthetic in light mode colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_KtUmB5V1WuWjtzB2g5TVFkp4OPA_HCDJhtgifFgeGTSXwiG6ZD5_4Fvo1uVGTSidvFvKH9fo8BI1VwxWqNHaLIoSvJ7ha-7oe9-q1ZTdaU12_3w0YVLp2wrOSyg25vbaoecEGD41RfgH5mHCztOLz2HUQbdSdFyPu9-Sl4HghHWfxXR04e04wq7OCp-TVqiYcJ6P3ZS3_6958O7lfR58tYycCMs2_57KG2youT2pa6DG-SUbWXeZ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="p-margin-mobile md:p-margin-desktop space-y-xl pb-32">
+<!-- Hero Header Section -->
+<section class="flex flex-col md:flex-row items-center gap-lg bg-surface-container-lowest p-lg rounded-xl shadow-sm">
+<div class="relative group">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-primary shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A high-quality close-up portrait of a healthcare patient smiling confidently, set against a soft blue gradient background. The lighting is professional and airy, reflecting a clean and modern corporate medical aesthetic. The image conveys health, reliability, and peace of mind within the MediCare platform ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMsC0yT2E5jr0lecKmQ_6PuITKadVMzHn8SAtapFqRjYbJ0l8k7pVaRiwgsvHdTg4Sk5ebZQ4MVFmkVi0u8cajpRuIkpII2Xe8-JoPltIrNvm2iO1bJBhgNd_QpUcNDhQXQHA5r_Bp5yaNtyZUio62-_UaqfPqoBxe4xeQnSEaoMvAUUrLMktsukj7HJ-Og8dRAxf9nnlHD0V68HHIfP1-cyu-yRGWCw8Jo_lbscs9eGkice0QMa8q"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-2 rounded-full shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="text-center md:text-left flex-1">
+<h3 class="font-display text-headline-lg text-on-surface">Alex Johnson</h3>
+<p class="text-on-surface-variant body-lg mb-xs">Patient ID: #MC-284920</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-xs mt-xs">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-bold">Active Patient</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-bold">Premium Plan</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-lg py-3 rounded-xl font-bold shadow-md hover:opacity-90 transition-opacity">
+                    Edit Profile
+                </button>
+</section>
+<!-- Settings Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Personal Information -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-primary">person</span>
+<h4 class="font-display text-headline-md">Personal Information</h4>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="text-label-sm text-outline uppercase font-bold">Full Name</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" type="text" value="Alex Johnson"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-outline uppercase font-bold">Email Address</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" type="email" value="alex.j@medicare.example.com"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-outline uppercase font-bold">Phone Number</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" type="tel" value="+1 (555) 012-3456"/>
+</div>
+</div>
+</section>
+<!-- Notification Settings -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h4 class="font-display text-headline-md">Notifications</h4>
+</div>
+<div class="space-y-md">
+<!-- Push Notifications -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">vibration</span>
+<div>
+<p class="font-bold text-on-surface">Push Notifications</p>
+<p class="text-sm text-on-surface-variant">Alerts on your mobile device</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Email Notifications -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<div>
+<p class="font-bold text-on-surface">Email Updates</p>
+<p class="text-sm text-on-surface-variant">Weekly health reports &amp; reminders</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- SMS Notifications -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">sms</span>
+<div>
+<p class="font-bold text-on-surface">SMS Alerts</p>
+<p class="text-sm text-on-surface-variant">Critical medication alerts</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Account Security -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-primary">security</span>
+<h4 class="font-display text-headline-md">Account Security</h4>
+</div>
+<div class="space-y-md">
+<div class="p-lg border border-dashed border-outline rounded-xl flex flex-col md:flex-row items-center gap-md">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<p class="font-bold">Password Management</p>
+<p class="text-sm text-on-surface-variant">Last changed: 3 months ago</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-2 rounded-lg text-label-lg font-bold hover:brightness-110">
+                                Change Password
+                            </button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-error-container text-on-error-container">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">authenticator</span>
+<p class="font-bold">Two-Factor Auth</p>
+</div>
+<button class="text-error font-bold underline">Enable</button>
+</div>
+</div>
+</section>
+<!-- Appearance & Theme -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-primary">palette</span>
+<h4 class="font-display text-headline-md">Appearance</h4>
+</div>
+<div class="space-y-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-bold">Theme Mode</p>
+<p class="text-sm text-on-surface-variant">Select your visual preference</p>
+</div>
+<div class="flex bg-surface-container-high p-1 rounded-full border border-outline-variant">
+<button class="flex items-center gap-xs px-4 py-2 rounded-full bg-white shadow-sm text-primary transition-all" onclick="document.documentElement.classList.remove('dark')">
+<span class="material-symbols-outlined text-sm">light_mode</span>
+<span class="font-bold text-xs">Light</span>
+</button>
+<button class="flex items-center gap-xs px-4 py-2 rounded-full text-on-surface-variant hover:text-primary transition-all" onclick="document.documentElement.classList.add('dark')">
+<span class="material-symbols-outlined text-sm">dark_mode</span>
+<span class="font-bold text-xs">Dark</span>
+</button>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-outline uppercase font-bold">Text Size</label>
+<div class="flex gap-md">
+<button class="flex-1 py-2 border border-outline-variant rounded-lg font-bold hover:bg-surface-variant transition-all">Small</button>
+<button class="flex-1 py-2 border-2 border-primary bg-primary-fixed text-primary rounded-lg font-bold">Medium</button>
+<button class="flex-1 py-2 border border-outline-variant rounded-lg font-bold hover:bg-surface-variant transition-all">Large</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Danger Zone -->
+<section class="bg-error-container/20 p-lg rounded-xl border border-error/20">
+<div class="flex flex-col md:flex-row items-center justify-between gap-md">
+<div>
+<h4 class="font-display text-headline-md text-error flex items-center gap-xs">
+<span class="material-symbols-outlined">warning</span> Delete Account
+                        </h4>
+<p class="text-on-surface-variant max-w-xl mt-xs">Once you delete your account, all your medical history, prescriptions, and family connections will be permanently removed. This action cannot be undone.</p>
+</div>
+<button class="bg-error text-on-error px-lg py-3 rounded-xl font-bold shadow-md hover:brightness-110 transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined">delete_forever</span> Delete Data
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-inverse-surface shadow-lg md:hidden rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="medication.html">
+<span class="material-symbols-outlined">medication</span>
+<span class="font-label-sm text-xs">Meds</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="add.html">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-sm text-xs">Reminders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant scale-95 duration-100" href="notification.html">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-xs">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:bg-surface-variant scale-95 duration-100" href="profile.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-xs">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for form focus
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'all 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Toggle handling logic for visual feedback
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const parent = toggle.closest('.hover\\:bg-surface-container');
+                if (e.target.checked) {
+                    parent.style.borderLeft = '4px solid #004ac6';
+                } else {
+                    parent.style.borderLeft = '4px solid transparent';
+                }
+                parent.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body></html>

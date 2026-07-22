@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forgot Password - MediCare Reminder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop overflow-hidden">
+<!-- Background Decor -->
+<div class="fixed inset-0 -z-10 bg-surface">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Main Container -->
+<main class="w-full max-w-[440px] flex flex-col items-center">
+<!-- Logo Section -->
+<a class="mb-xl text-center group cursor-pointer block" href="lending.html">
+<div class="flex items-center justify-center gap-base mb-xs transition-transform duration-500 group-hover:scale-105">
+<span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-display text-headline-md font-bold text-primary tracking-tight">MediCare Reminder</h1>
+</div>
+<p class="font-body-md text-on-surface-variant opacity-80">Trust. Reliability. Accessibility.</p>
+</a>
+<!-- Reset Card -->
+<div class="w-full glass-card rounded-xl p-lg shadow-[0_12px_24px_rgba(0,74,198,0.05)] border border-outline-variant/30 relative overflow-hidden">
+<!-- Subtle accent bar -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
+<header class="mb-lg">
+<h2 class="font-display text-headline-md text-on-surface mb-xs">Forgot Password?</h2>
+<p class="font-body-md text-on-surface-variant">Enter your email to receive a reset link. We'll help you get back to managing your health.</p>
+</header>
+<form class="space-y-md" id="resetForm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-on-surface" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none font-body-md text-on-surface placeholder:text-outline" id="email" placeholder="e.g. patient@provider.com" required="" type="email"/>
+</div>
+</div>
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary font-label-lg rounded-lg shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-xs" type="submit">
+<span>Send Reset Link</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<footer class="mt-lg pt-lg border-t border-outline-variant/30 flex items-center justify-center">
+<a class="flex items-center gap-xs font-label-lg text-primary hover:text-primary-container hover:underline transition-all" href="login.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Login</span>
+</a>
+</footer>
+</div>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-secondary-container text-on-secondary-container px-lg py-sm rounded-full shadow-lg flex items-center gap-sm translate-y-20 opacity-0 transition-all duration-500 z-50" id="successToast">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-label-lg">Reset link sent to your inbox!</span>
+</div>
+<!-- Decorative Elements for Corporate Aesthetic -->
+<div class="mt-xl grid grid-cols-2 gap-md w-full opacity-40">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+</div>
+<span class="text-label-sm text-on-surface-variant leading-tight">Secure Healthcare Data</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">support_agent</span>
+</div>
+<span class="text-label-sm text-on-surface-variant leading-tight">24/7 Patient Support</span>
+</div>
+</div>
+</main>
+<!-- Contextual Aesthetic Image (Abstract medical vibe) -->
+<div class="hidden lg:block fixed right-0 top-0 h-full w-[30%] -z-20 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale-[20%] opacity-30" data-alt="A clean and professional abstract close-up of a high-tech medical environment. The scene features soft, diffused daylight hitting a pristine white surface, with subtle blue and teal glass refractions suggesting pharmaceutical precision. The mood is calm, modern, and clinically trustworthy, with a shallow depth of field focusing on light and texture. The overall aesthetic perfectly matches a corporate light-mode UI for healthcare services." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCxeZK3qtR5nJjawW8aEM1ENUTTa8Ce1xqwcoiI69cXjETUKMRTk8dwXo-WTfR0mPROiOhuPN7XGM9ZrTr_kwN4zX1eKtCq9oOnYMHucSBSns9DMmdmvMX8_Nn-hEjWaBl1l_nS28sqzV6bb7qIqoG1o-IDywAsdgETRBwKnMfX--AHIZgTs7uLEEghSxBjwumuLi1xq0fshc7Bw08nC5WOg6RV-fg2SdPzFS7Ee3rXbghhdGs24qwo')"></div>
+</div>
+<script>
+        // Micro-interaction for form submission
+        document.getElementById('resetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span> Sending...';
+            btn.classList.add('opacity-80');
+
+            // Simulate API call
+            setTimeout(() => {
+                const toast = document.getElementById('successToast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                btn.innerHTML = '<span class="material-symbols-outlined">check</span> Sent';
+                btn.classList.replace('bg-primary', 'bg-secondary');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-secondary', 'bg-primary');
+                    btn.classList.remove('opacity-80');
+                    e.target.reset();
+                    window.location.href = 'login.html';
+                }, 2500);
+            }, 1500);
+        });
+
+        // Floating background animation for logo icon
+        const icon = document.querySelector('.material-symbols-outlined.text-[40px]');
+        icon.classList.add('animate-float');
+    </script>
+</body></html>

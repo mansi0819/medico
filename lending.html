@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediCare Reminder | Never Miss a Dose</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #e5eeff 0%, #f8f9ff 100%);
+        }
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar Navigation -->
+<header class="bg-surface sticky top-0 z-40 w-full shadow-sm flex justify-between items-center px-margin-desktop py-xs">
+<a class="flex items-center gap-xs" href="lending.html">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-display text-headline-md font-bold text-primary">MediCare Reminder</h1>
+</a>
+</div>
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors" href="#testimonials">Testimonials</a>
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-sm">
+<a class="px-md py-xs text-primary font-bold hover:bg-surface-variant rounded-xl transition-all inline-block" href="login.html">Login</a>
+<a class="px-md py-xs bg-primary text-on-primary font-bold rounded-xl shadow-md hover:opacity-90 active:scale-95 transition-all inline-block" href="register.html">Register</a>
+<span class="material-symbols-outlined lg:hidden text-on-surface cursor-pointer">menu</span>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="hero-gradient relative min-h-[921px] flex items-center px-margin-desktop py-xl overflow-hidden">
+<div class="container mx-auto grid lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-md animate-fade-in">
+<div class="inline-flex items-center gap-xs bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-lg">
+<span class="material-symbols-outlined text-sm">verified</span>
+                        Trusted by 50,000+ Caregivers
+                    </div>
+<h2 class="font-display text-display text-on-background leading-tight">
+                        Never Miss a Dose with <span class="text-primary">MediCare Reminder.</span>
+</h2>
+<p class="font-body-lg text-on-surface-variant max-w-xl">
+                        A simple, secure, and reliable way to manage medications for you and your loved ones. Peace of mind is just a reminder away.
+                    </p>
+<div class="flex flex-wrap gap-sm pt-md">
+<a class="bg-primary text-on-primary px-xl py-md rounded-2xl font-bold text-lg shadow-lg hover:translate-y-[-2px] transition-all inline-block" href="register.html">
+                            Get Started for Free
+                        </a>
+<a class="flex items-center gap-xs bg-white text-on-surface border border-outline-variant px-xl py-md rounded-2xl font-bold text-lg hover:bg-surface-container transition-all" href="#features">
+<span class="material-symbols-outlined">play_circle</span>
+                            Explore Features
+                        </a>
+</div>
+<div class="flex items-center gap-md pt-sm">
+<div class="flex -space-x-4">
+<img class="w-12 h-12 rounded-full border-4 border-white object-cover" data-alt="Close-up portrait of a smiling middle-aged nurse wearing blue scrubs in a brightly lit medical clinic setting. The aesthetic is clean, professional, and trustworthy, with soft natural light highlighting a friendly and compassionate expression. High-fidelity photography style with a shallow depth of field focusing on the face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoPebDNfp5GIfEvbwr7qts_N5aDgAH8AJeG1KM2NP1FOuUlCqJtEYdkS1yf-KDIBIDX3_68qITr8wu63s7eWggw5t4jxLf0esZLr6fysKCTmvD-0wmThHTtKFLrFR2EDoWnOjNf69HJ9417k9jzwwBJZHNbyQuc-GXMqmFXR1-QwAUlNprcEG0HfIiL6hQbWmK6av1LrII3q9B794rX6dm_Tj9uN_7WBpPvGPyY6xiEjXFxX7PJ-0F"/>
+<img class="w-12 h-12 rounded-full border-4 border-white object-cover" data-alt="Portrait of a cheerful elderly woman with silver hair wearing a soft cream-colored sweater. She is laughing in a warm, sun-drenched home environment, radiating health and happiness. The image captures a sense of vitality and well-being, with a modern and high-key lighting style characteristic of premium healthcare branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy4VeKltQbycdOE8H63wwJpBixc-M2CGUSSyYG60rd3V-Rb47H94dq8JRTfnZ3RRw00asG9wNYyupaYn2vsWYBNxQJ792RFP0xl__CoamaduErtaXjbnHe410CiKPfkGntSBJBWx2zncusjqTujdyLqnVQVztliqQXVrD4lPd033SIi2EibJOvvqfx4Zqdx3sbWHX7Pnqf_Ju77gRv_8QB4woVwAo3mzcohuicEyYOXxG1dQM8dRe3"/>
+<img class="w-12 h-12 rounded-full border-4 border-white object-cover" data-alt="Professional young male doctor with a stethoscope around his neck, smiling warmly at the camera. He is standing in a minimalist modern hospital corridor with soft blue and white ambient lighting. The atmosphere is professional, clean, and reassuring, emphasizing expertise and approachable medical care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVhakXsmLQJeDv-5EnOHxH95a3uAqmfSxM1lui5wz0ZBRlFFMvRHB2WtD7ao1I3ZV0dyMxj6-rifkfOrOXGg82oxuoRTB5o7XsJY1CS8NVvdzCHdYfACmhG-vQyMsnb1xrEtGeJqzpXw9IZERjKjVSEH1s-qc_HBKwx0EsfmWQ3XDCaYsIsaPvb3nmWWcWBiD5D4DhyXBQOq5xpK5MHgPMkaMuS4zmkCm71t9Whf25V9bYKzT-362Y"/>
+</div>
+<p class="text-label-sm text-on-surface-variant font-medium">Join our community of healthy families</p>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="relative z-10 floating">
+<div class="bg-white p-6 rounded-3xl shadow-2xl max-w-md mx-auto">
+<img class="rounded-2xl w-full h-[400px] object-cover mb-6" data-alt="High-resolution lifestyle photograph of a happy elderly man and his daughter looking at a smartphone together in a bright, modern living room. They are both smiling warmly, showing a moment of connection and ease. The lighting is soft and airy, reflecting a professional healthcare brand aesthetic of calm, trust, and simplicity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNA09R83nbX4YUAjp8D-UqIHfyXnGYl2avmVwwpf2HW0FHmg1beJMQZFXD_6ROdTT4ko6wmcz489pCD1XJuAhMPVIHByDPKSXy7cvoVuCNgHnJQdHhWSGptZcOB-Rhc8Ue6blbXaigaFS1Hr5gbUQQqB0MEzNNw2qWa0SDFDAJE1NnqVWSwMkEWb67SvtCgS0iDXXceqoHq8rpzTZcxruGzyiEdFa76FTswjnJ6zF-XZ88yQG5l3lX"/>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-sm bg-surface-container rounded-xl">
+<div class="flex items-center gap-xs">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">alarm</span>
+</div>
+<div>
+<p class="font-bold text-sm">Morning Vitamins</p>
+<p class="text-xs text-on-surface-variant">Due at 08:00 AM</p>
+</div>
+</div>
+<span class="text-secondary font-bold text-sm">Taken</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary-container rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+<div class="absolute -bottom-10 -left-10 w-60 h-60 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 2s;"></div>
+</div>
+</div>
+</section>
+<!-- Bento Features Section -->
+<section class="py-xl px-margin-desktop bg-white" id="features">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-display text-headline-lg text-on-background mb-xs">Advanced Care Tools</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Everything you need to stay on track with your health journey, all in one intuitive dashboard.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md h-auto lg:h-[600px]">
+<!-- Large Feature -->
+<div class="md:col-span-2 bg-surface-container-low rounded-2xl p-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm" data-weight="fill">notifications_active</span>
+<h3 class="text-headline-md font-bold mb-xs">Smart Medicine Reminders</h3>
+<p class="text-on-surface-variant max-w-sm">Intelligent notifications that adapt to your schedule. Never guess if you've taken your pills again.</p>
+</div>
+<div class="mt-md relative z-10">
+<img class="w-full h-48 object-cover rounded-xl shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-500" data-alt="A clean, minimalist 3D render of a smartphone screen showing a stylish medication reminder interface. The UI features soft rounded buttons in blue and green, with a clear checklist of medications for the day. The background is a soft-focus medical clinic, maintaining a professional and high-fidelity tech-healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6BCW0p7ub9TBN8VQaTa-j3u5lwCeCMD23Pg67bjj1oD9wxTGpatgD1gFSfsdsQaIemhHptXyqEWeZancinVn83YQY8HyiHgKCL9e0zZRAsSFPNH789e-DO52kVMs4ZFXkxtrwD9hWf1BXNFzoVuif5mtK3xEkHRltadLKSJHlkukpLPtCw_WN2eZDpfzDM5tIYlqdQae5uMLV8aH_7dGkbVyVd_4PwKR9pLvoc17DRXLLAuTe4Yhq"/>
+</div>
+<div class="absolute top-0 right-0 p-lg opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">medication</span>
+</div>
+</div>
+<!-- Column Stack -->
+<div class="space-y-md flex flex-col">
+<div class="flex-1 bg-secondary-container/20 rounded-2xl p-lg border border-secondary/10 hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-secondary text-4xl mb-sm">group</span>
+<h3 class="text-headline-md font-bold text-on-secondary-fixed-variant mb-xs">Family Support</h3>
+<p class="text-on-surface-variant text-sm">Manage medication for parents, children, or partners from a single account with shared access.</p>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-2xl p-lg border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm">description</span>
+<h3 class="text-headline-md font-bold text-on-primary-fixed-variant mb-xs">Prescription Sync</h3>
+<p class="text-on-surface-variant text-sm">Simply snap a photo of your prescription and let our AI extract the dosage and schedule for you.</p>
+</div>
+</div>
+<!-- Bottom Wide -->
+<div class="md:col-span-3 bg-inverse-surface text-inverse-on-surface rounded-2xl p-lg flex flex-col md:flex-row items-center justify-between gap-lg">
+<div class="space-y-sm">
+<h3 class="text-headline-md font-bold">Progress Tracking &amp; Reports</h3>
+<p class="text-surface-variant max-w-md">Detailed adherence reports to share with your physician during checkups, ensuring better health outcomes.</p>
+</div>
+<div class="flex gap-md">
+<div class="text-center">
+<div class="text-3xl font-black text-secondary-fixed">98%</div>
+<div class="text-xs text-surface-variant uppercase tracking-wider">Adherence</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-black text-primary-fixed-dim">2M+</div>
+<div class="text-xs text-surface-variant uppercase tracking-wider">Reminders</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Mission Section -->
+<section class="py-xl px-margin-desktop bg-surface-container-low overflow-hidden" id="about">
+<div class="container mx-auto flex flex-col lg:flex-row items-center gap-xl">
+<div class="lg:w-1/2 relative">
+<div class="rounded-2xl overflow-hidden shadow-2xl aspect-video lg:aspect-square">
+<img class="w-full h-full object-cover" data-alt="Cinematic wide shot of a modern, eco-friendly medical office with plants and warm wooden accents. A doctor is having a friendly conversation with an elderly patient, both looking at a tablet together. The scene is filled with bright, natural morning light, creating an atmosphere of empathy, clarity, and professional warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3xcl6LRgdwi5ZLXavWZzuCa1_Aalix98Jr2ZHUeUyEsyoGg6BiQwEGfSoJHA6btSdYU0r0uRxb8P2mDEIlrXH1_7oK2lulWnHnF087_jlMMwqTW0b21YV1Hnt7hA9cU0sC_bqaclHxuRgyfovqYAs85Bdwu_kaVj7NotWHRhDeC6HvMic7kSKWTNONEznb7jJQ6EWMFl1XdGizt2yVPV3QaCFtUKiQESMQ2ifKjjnv7Ie4Bccj6x4"/>
+</div>
+<div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl shadow-xl max-w-xs">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-12 h-12 bg-secondary flex items-center justify-center rounded-full text-white">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<p class="font-bold text-on-surface">HIPAA Compliant Security</p>
+</div>
+<p class="text-xs text-on-surface-variant">Your medical data is encrypted with military-grade standards, ensuring absolute privacy.</p>
+</div>
+</div>
+<div class="lg:w-1/2 space-y-md">
+<h2 class="font-display text-headline-lg text-primary">Our Mission: Simplifying Healthcare</h2>
+<p class="font-body-lg text-on-surface-variant">
+                        Founded by healthcare professionals and technology enthusiasts, MediCare Reminder was born from a simple observation: medication non-adherence is one of the biggest challenges in modern medicine.
+                    </p>
+<p class="font-body-lg text-on-surface-variant">
+                        We believe that technology should serve as a bridge, not a barrier. Our platform is designed with extreme clarity and accessibility, ensuring that even those who aren't "tech-savvy" can manage their health with confidence and dignity.
+                    </p>
+<ul class="space-y-sm">
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">User-centric design for all ages</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">24/7 dedicated support team</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">Continuous innovation based on patient feedback</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-xl px-margin-desktop bg-white" id="testimonials">
+<div class="container mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-display text-headline-lg text-on-background">Stories from Our Community</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-lg">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:scale-[1.02] transition-transform">
+<p class="italic text-on-surface-variant mb-lg font-body-md">"Since I started using MediCare Reminder for my mother's blood pressure pills, I finally sleep better at night knowing she'll get a nudge right when she needs it."</p>
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a caring middle-aged father in a casual blue shirt, standing in a soft-focus garden setting. He has a warm, relaxed smile that communicates relief and satisfaction. The photography is clean and high-fidelity, with a bright, airy aesthetic typical of professional healthcare services for families." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtBM5Lpf2m8S1iQdzNr_NNDogTk02ize-xYz1UbZ5mCfB5ysOrBC5f9S8nQGsQjOSKsEa_N8LIQXklukqyUtTZGzWa3X9nvOAp3PPhWyxl6eOrX7_w7DTADSkOJxt0kMXN0uBsbHFLtZdUGiSQW0mvQiF8ZPF7L9yl68t1WuZi5sk56WsDFAk7IY_WE2XEWYS_DH6kGj-J5zCFpCfqNzUkCObwLo58bipQlSGaMwsVQeeJW9AzeFzR"/>
+<div>
+<h4 class="font-bold text-sm">David R.</h4>
+<p class="text-xs text-on-surface-variant">Family Caregiver</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:scale-[1.02] transition-transform">
+<p class="italic text-on-surface-variant mb-lg font-body-md">"The prescription upload feature is a lifesaver. I just take a photo and my whole week's schedule is built automatically. It's incredibly intuitive."</p>
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a stylish elderly man with a well-groomed white beard, wearing a light linen shirt. He is looking at his phone with a satisfied expression in a bright, modern cafe setting. The lighting is crisp and cheerful, emphasizing a lifestyle of independence and modern technology usage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoouEvs6F0-znn5e6IEGxQ_9IDP52eG6zqZScXG3ru5GdCoeYUXuwxcSgYDLw1hOym48G4p1RdRx_eEtlsIeHY7N3kg5iCZ_CPdkQQo20nW25V-knJv1bWcfmw2AUbyp12TeTVk4tELJurRC-9BrDw44HEuWtRe7kagogqbsHXupfUfl-UN3arWOzGVgM3iwuIcAw1fVrk6e1ho9tiyHzh_A7XbERLDx93_a8XuoSYF4ztAnkRHkQB"/>
+<div>
+<h4 class="font-bold text-sm">James T.</h4>
+<p class="text-xs text-on-surface-variant">Retired Engineer</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between hover:scale-[1.02] transition-transform">
+<p class="italic text-on-surface-variant mb-lg font-body-md">"The reminders are gentle but effective. I love the simple 'Taken' button. It's transformed how I manage my daily wellness routine."</p>
+<div class="flex items-center gap-sm">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a vibrant young professional woman in a bright home office, smiling broadly with healthy energy. Her surroundings are clean, minimalist, and full of natural light. The photograph uses a high-key lighting style to convey a sense of health, productivity, and modern wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBygNQw9lVnEHBkLPz5TqQohJ4mD7GeBcidXqPie6o1Vvlb0X8_75jJOX5OkfAXYALb-5CQK377l08tmPxkn0oVC2J3DhmLgpGDTVq9Ig3eJqeiyJzPU94btlzIW1Uc70QXYpSRZCpgk83Nx3hY6_d6JRELlamN0PwHMNSHsPzXJhGvbYh4Em30r5UJNH2VAo_Bn051fksVQ5KCYpXwusIy5sjBZfGtjYuGbD9LxiEN4d3-cjZF8TsG"/>
+<div>
+<h4 class="font-bold text-sm">Sarah L.</h4>
+<p class="text-xs text-on-surface-variant">Healthcare Consultant</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-xl px-margin-desktop bg-surface-container" id="faq">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-display text-headline-lg text-on-background">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-sm">
+<!-- Accordion Item 1 -->
+<div class="bg-white rounded-xl overflow-hidden border border-outline-variant/50">
+<button class="w-full flex items-center justify-between p-lg text-left font-bold text-on-surface hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+                            Is my health data secure?
+                            <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-surface-container-lowest">
+<p class="p-lg text-on-surface-variant">Yes, we take security seriously. All your health data is encrypted using AES-256 standards and we are fully HIPAA compliant. We never sell your personal information to third parties.</p>
+</div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="bg-white rounded-xl overflow-hidden border border-outline-variant/50">
+<button class="w-full flex items-center justify-between p-lg text-left font-bold text-on-surface hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+                            How much does the service cost?
+                            <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-surface-container-lowest">
+<p class="p-lg text-on-surface-variant">MediCare Reminder offers a robust free tier for individual medication tracking. Our Family Plan, which allows management of up to 5 members, is available for a small monthly subscription of $4.99.</p>
+</div>
+</div>
+<!-- Accordion Item 3 -->
+<div class="bg-white rounded-xl overflow-hidden border border-outline-variant/50">
+<button class="w-full flex items-center justify-between p-lg text-left font-bold text-on-surface hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+                            Can I manage my elderly parents' medicine?
+                            <span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-surface-container-lowest">
+<p class="p-lg text-on-surface-variant">Absolutely. Our 'Caregiver Mode' is designed specifically for this. You can receive alerts if they miss a dose and view their adherence history in real-time.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Final -->
+<section class="py-xl px-margin-desktop text-center bg-primary text-on-primary">
+<div class="max-w-4xl mx-auto space-y-md">
+<h2 class="font-display text-headline-lg">Ready to transform your care routine?</h2>
+<p class="text-primary-fixed opacity-90 text-body-lg">Join thousands of families who have found peace of mind with MediCare Reminder.</p>
+<div class="flex justify-center gap-sm pt-sm">
+<button class="bg-white text-primary px-xl py-md rounded-2xl font-bold text-lg hover:bg-surface-container-high transition-all">Create Free Account</button>
+<button class="bg-primary-fixed-dim text-on-primary-fixed px-xl py-md rounded-2xl font-bold text-lg hover:opacity-90 transition-all">Talk to Sales</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface text-inverse-on-surface py-xl px-margin-desktop">
+<div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl">
+<div class="space-y-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed-dim text-3xl">medical_services</span>
+<h1 class="font-display text-headline-md font-bold">MediCare Reminder</h1>
+</div>
+<p class="text-surface-variant text-sm">Empowering families with smarter medication management and reliable health tracking since 2021.</p>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">face_nod</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">public</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-md">Product</h4>
+<ul class="space-y-xs text-sm text-surface-variant">
+<li><a class="hover:text-primary-fixed" href="#features">Features</a></li>
+<li><a class="hover:text-primary-fixed" href="medication.html">Medications</a></li>
+<li><a class="hover:text-primary-fixed" href="family.html">Family Plan</a></li>
+<li><a class="hover:text-primary-fixed" href="adminlogin.html">Admin Portal</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-md">Account</h4>
+<ul class="space-y-xs text-sm text-surface-variant">
+<li><a class="hover:text-primary-fixed" href="login.html">Patient Login</a></li>
+<li><a class="hover:text-primary-fixed" href="register.html">Create Account</a></li>
+<li><a class="hover:text-primary-fixed" href="forgotpass.html">Forgot Password</a></li>
+<li><a class="hover:text-primary-fixed" href="adminlogin.html">Admin Login</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-md">Contact</h4>
+<ul class="space-y-xs text-sm text-surface-variant">
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">mail</span>
+                        support@medicarereminder.com
+                    </li>
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">call</span>
+                        +1 (800) MEDI-CARE
+                    </li>
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        123 Health Way, Medical Plaza, CA
+                    </li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/20 mt-xl pt-md text-center text-xs text-surface-variant">
+            © 2024 MediCare Reminder. All rights reserved.
+        </div>
+</footer>
+<script>
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.material-symbols-outlined');
+            
+            // Close all others
+            document.querySelectorAll('.faq-content').forEach(item => {
+                if (item !== content) {
+                    item.style.maxHeight = null;
+                    item.previousElementSibling.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body></html>

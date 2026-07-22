@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | MediCare Reminder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .form-input-focus:focus {
+            box-shadow: 0 0 0 2px rgba(0, 74, 198, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#996100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-background": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#0053db",
+                    "on-surface-variant": "#434655",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#784b00",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-primary-container": "#eeefff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "2.5rem",
+                    "margin-mobile": "1rem",
+                    "base": "4px",
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "xl": "3rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "lg": "2rem"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop selection:bg-primary-fixed-dim">
+<!-- Ambient Background Decorations -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-[10%] -right-[5%] w-96 h-96 bg-primary/5 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-80 h-80 bg-secondary/5 rounded-full blur-[80px]"></div>
+</div>
+<main class="relative z-10 w-full max-w-lg">
+<!-- Brand Identity Section -->
+<div class="flex flex-col items-center mb-xl">
+<a class="flex items-center gap-xs mb-xs hover:opacity-90 transition-opacity" href="lending.html">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<h1 class="font-display text-headline-md font-bold text-primary tracking-tight">MediCare Reminder</h1>
+</a>
+<p class="font-body-md text-on-surface-variant text-center max-w-sm">Join thousands of patients and caregivers who never miss a dose. Secure, reliable medication management.</p>
+</div>
+<!-- Registration Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] p-lg border border-outline-variant/30">
+<form action="#" class="space-y-md" method="POST">
+<!-- Full Name -->
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface flex items-center gap-xs" for="full_name">
+<span class="material-symbols-outlined text-[18px]">person</span>
+                        Full Name
+                    </label>
+<input class="w-full h-12 px-sm rounded-lg border border-outline-variant bg-surface-container-low font-body-md focus:border-primary focus:ring-0 transition-all form-input-focus placeholder:text-on-surface-variant/40" id="full_name" placeholder="John Doe" type="text"/>
+</div>
+<!-- Contact Info Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Email -->
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface flex items-center gap-xs" for="email">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                            Email
+                        </label>
+<input class="w-full h-12 px-sm rounded-lg border border-outline-variant bg-surface-container-low font-body-md focus:border-primary focus:ring-0 transition-all form-input-focus placeholder:text-on-surface-variant/40" id="email" placeholder="name@example.com" type="email"/>
+</div>
+<!-- Phone -->
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface flex items-center gap-xs" for="phone">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+                            Phone Number
+                        </label>
+<input class="w-full h-12 px-sm rounded-lg border border-outline-variant bg-surface-container-low font-body-md focus:border-primary focus:ring-0 transition-all form-input-focus placeholder:text-on-surface-variant/40" id="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface flex items-center gap-xs" for="password">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                        Password
+                    </label>
+<div class="relative">
+<input class="w-full h-12 px-sm rounded-lg border border-outline-variant bg-surface-container-low font-body-md focus:border-primary focus:ring-0 transition-all form-input-focus placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface flex items-center gap-xs" for="confirm_password">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                        Confirm Password
+                    </label>
+<input class="w-full h-12 px-sm rounded-lg border border-outline-variant bg-surface-container-low font-body-md focus:border-primary focus:ring-0 transition-all form-input-focus placeholder:text-on-surface-variant/40" id="confirm_password" placeholder="••••••••" type="password"/>
+</div>
+<!-- Terms and Conditions -->
+<div class="flex items-start gap-sm pt-xs">
+<div class="flex items-center h-5">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20 cursor-pointer" id="terms" type="checkbox"/>
+</div>
+<label class="font-label-sm text-on-surface-variant leading-tight" for="terms">
+                        I agree to the <a class="text-primary font-bold hover:underline" href="#">Terms of Service</a> and <a class="text-primary font-bold hover:underline" href="#">Privacy Policy</a> regarding my health data.
+                    </label>
+</div>
+<!-- Primary Action -->
+<div class="pt-sm">
+<button class="w-full h-12 bg-primary text-on-primary font-display font-bold rounded-lg hover:bg-primary-container active:scale-[0.98] transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-xs" type="submit">
+                        Register
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Divider -->
+<div class="relative my-lg">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant"></div></div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest"><span class="bg-surface-container-lowest px-2 text-on-surface-variant font-bold">OR</span></div>
+</div>
+<!-- Login Redirect -->
+<div class="text-center">
+<p class="font-label-lg text-on-surface-variant">
+                    Already have an account? 
+                    <a class="text-primary font-bold hover:underline ml-xs transition-all" href="login.html">Login</a>
+</p>
+</div>
+</div>
+<!-- Trust Footer -->
+<footer class="mt-xl grid grid-cols-3 gap-md text-center opacity-70">
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-xl">security</span>
+<span class="font-label-sm">HIPAA Compliant</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-xl">encrypted</span>
+<span class="font-label-sm">256-bit AES</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-xl">cloud_done</span>
+<span class="font-label-sm">Cloud Sync</span>
+</div>
+</footer>
+</main>
+<!-- Side Image Decoration (Hidden on small mobile) -->
+<div class="hidden lg:block fixed right-0 top-0 bottom-0 w-[30%] h-full z-0 pointer-events-none">
+<div class="w-full h-full relative">
+<div class="absolute inset-0 bg-gradient-to-l from-surface-container-high/40 to-transparent"></div>
+<div class="w-full h-full bg-cover bg-center mix-blend-multiply opacity-20" data-alt="A clean, high-resolution lifestyle photography shot of a modern medical professional holding a tablet with a medication schedule. The environment is a bright, airy healthcare office with soft natural lighting and a minimalist corporate aesthetic. The overall mood is professional, calm, and trustworthy, with a soft color palette of light blues and whites." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoveYHibus_V0dePx19HfIdvyb2MVq7VVJWs66g7_nM6Z5N4ti_NQzne2370efddU6mM0M_jkcoNb4O7xSBmi-lx44m1JgYnMJDz4k9cukRyA9WejtT1oru9feY9lybouj2GHUugAmzM7F44lCakNSyBeobXruGujK-CneXmBDKoXWkAQ-KJYtk97GNLyD0_R7ySoz0HdNmYekYL3HhnVBuYoTWSMqx5oe1ZCiCgYXrJQxTXkbKXmb')">
+</div>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for password visibility toggle
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerText = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.innerText = 'visibility';
+                }
+            });
+        });
+
+        // Add focus effect class for visual consistency
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'all 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>
